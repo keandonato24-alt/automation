@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in to Trigvo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#151210;background:#FAFAF7}
+a{color:#151210}a:hover{color:#B23A0C}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #151210;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 32px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:6px 0}
+.brand span{font-family:Sora,sans-serif;font-weight:700;font-size:23px;letter-spacing:-0.04em}
+main .wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:40px 80px;padding-top:56px;padding-bottom:96px}
+.pitch{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px}
+h1{margin:0;font-family:Sora,sans-serif;font-weight:600;font-size:clamp(38px,5.2vw,76px);line-height:1.04;letter-spacing:-0.05em}
+h1 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.14em;letter-spacing:-0.02em;color:#E2470F}
+.pitch p{margin:0;max-width:440px;font-size:18px;line-height:1.6;color:#4A433D}
+.note{font-family:Caveat,cursive;font-weight:600;font-size:28px;color:#151210;transform:rotate(-2deg);align-self:flex-start}
+.card{flex:1 1 380px;min-width:0;max-width:480px;padding:32px;background:#FFFFFF;border:2px solid #151210;border-radius:20px;box-shadow:8px 8px 0 #151210}
+.card h2{margin:0 0 6px;font-family:Sora,sans-serif;font-weight:600;font-size:28px;letter-spacing:-0.03em}
+.card .sub{margin:0 0 22px;font-size:15px;line-height:1.5;color:#4A433D}
+form{display:flex;flex-direction:column;gap:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+input{min-height:50px;padding:0 14px;border:2px solid #151210;border-radius:12px;background:#FAFAF7;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:#151210}
+.hint{font-size:13px;font-weight:400;color:#4A433D}
+.go{min-height:54px;margin-top:4px;border:2px solid #151210;border-radius:999px;background:#F2541B;color:#151210;font:700 17px Sora,sans-serif;cursor:pointer;box-shadow:4px 4px 0 #151210;transition:transform .15s,box-shadow .15s}
+.go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #151210}
+.go[disabled]{background:#E4E0D8;color:#4A433D;cursor:progress;box-shadow:none;transform:none}
+.links{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.links button{min-height:44px;padding:0;border:0;background:none;font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:#151210;text-decoration:underline;cursor:pointer}
+.links button:hover{color:#B23A0C}
+.msg{margin:0 0 16px;padding:12px 14px;border-radius:12px;font-size:15px;line-height:1.45}
+.msg.error{background:#FFE9E1;border:2px solid #B23A0C;color:#7A2406}
+.msg.ok{background:#E9F3EC;border:2px solid #1E6B3E;color:#14492A}
+[hidden]{display:none!important}
+footer{background:#151210;color:#BEB6AD}
+footer .wrap{padding-top:26px;padding-bottom:26px;font-size:14px}
+@media (prefers-reduced-motion: reduce){.go{transition:none}}
+@media (max-width:520px){.card{padding:24px;box-shadow:5px 5px 0 #151210;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="brand" href="index.html"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 48 48" fill="none"><rect x=".5" y=".5" width="47" height="47" rx="10.5" fill="#FFFFFF" stroke="#D9D5CC"/><circle cx="12" cy="36" r="3.5" fill="#F9B79B"/><circle cx="21" cy="27" r="5.5" fill="#F5824F"/><circle cx="33" cy="15" r="8.5" fill="#F2541B"/></svg><span>trigvo</span></a>
+<a href="index.html" style="padding: 13px 0; font-size: 15px; font-weight: 500">← Back to the site</a>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+<div class="pitch">
+<h1 id="pitch-title">Welcome <em>back.</em></h1>
+<p id="pitch-text">Log in to open your workflows, see what ran, and build the next one.</p>
+<p class="note" id="pitch-note">your workflows are waiting →</p>
+</div>
+
+<section class="card" aria-labelledby="form-title">
+<h2 id="form-title">Log in</h2>
+<p class="sub" id="form-sub">Use the email and password you signed up with.</p>
+<p class="msg" id="msg" role="alert" hidden></p>
+
+<form id="form" novalidate>
+<label id="row-email">Email
+<input id="email" type="email" name="email" autocomplete="email" inputmode="email" required>
+</label>
+<label id="row-code" hidden>Code from the email
+<input id="code" type="text" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="10">
+</label>
+<label id="row-password">Password
+<input id="password" type="password" name="password" autocomplete="current-password" required>
+<span class="hint" id="pw-hint" hidden>At least 8 characters, with a capital letter, a small letter, a number and a symbol.</span>
+</label>
+<button class="go" id="go" type="submit">Log in</button>
+</form>
+
+<div class="links" id="links"></div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Trigvo</div></footer>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+(function () {
+  var auth = window.TrigvoAuth;
+  var $ = function (id) { return document.getElementById(id); };
+  $("year").textContent = new Date().getFullYear();
+
+  var ALLOWED_NEXT = ["builder.html", "templates.html", "apps.html", "pricing.html", "index.html"];
+  var next = new URLSearchParams(location.search).get("next");
+  if (ALLOWED_NEXT.indexOf(next) === -1) next = "builder.html";
+
+  var MODES = {
+    login:  { title: "Log in", sub: "Use the email and password you signed up with.", go: "Log in", busy: "Logging in…",
+              rows: { email: true, code: false, password: true }, pw: "current-password",
+              pitch: ["Welcome ", "back."], text: "Log in to open your workflows, see what ran, and build the next one.", note: "your workflows are waiting →",
+              links: [["signup", "Create an account"], ["forgot", "Forgot password?"]] },
+    signup: { title: "Create your account", sub: "Free plan. No card needed.", go: "Create account", busy: "Creating…",
+              rows: { email: true, code: false, password: true }, pw: "new-password", hint: true,
+              pitch: ["Start ", "free."], text: "Make an account and keep the workflow you just built. It takes about a minute.", note: "we'll email you a code to confirm →",
+              links: [["login", "I already have an account"]] },
+    confirm:{ title: "Check your email", sub: "We sent a code to your email. Type it here to finish.", go: "Confirm my email", busy: "Checking…",
+              rows: { email: true, code: true, password: false },
+              pitch: ["Almost ", "there."], text: "One last step so we know the email is really yours.", note: "the code is in your inbox →",
+              links: [["resend", "Send a new code"], ["login", "Back to log in"]] },
+    forgot: { title: "Reset your password", sub: "Type your email and we'll send you a code.", go: "Send me a code", busy: "Sending…",
+              rows: { email: true, code: false, password: false },
+              pitch: ["It ", "happens."], text: "We'll email you a code, then you can choose a new password.", note: "no worries →",
+              links: [["login", "Back to log in"]] },
+    reset:  { title: "Choose a new password", sub: "Type the code from the email and your new password.", go: "Save new password", busy: "Saving…",
+              rows: { email: true, code: true, password: true }, pw: "new-password", hint: true,
+              pitch: ["New ", "password."], text: "Pick something you don't use anywhere else.", note: "then you're back in →",
+              links: [["forgot", "Send a new code"], ["login", "Back to log in"]] }
+  };
+  var mode = "login";
+
+  function show(kind, text) {
+    var m = $("msg");
+    if (!text) { m.hidden = true; m.textContent = ""; return; }
+    m.className = "msg " + kind; m.textContent = text; m.hidden = false;
+  }
+
+  function setMode(name, keepMessage) {
+    mode = name;
+    var m = MODES[name];
+    $("form-title").textContent = m.title;
+    $("form-sub").textContent = m.sub;
+    $("go").textContent = m.go;
+    $("row-email").hidden = !m.rows.email;
+    $("row-code").hidden = !m.rows.code;
+    $("row-password").hidden = !m.rows.password;
+    $("pw-hint").hidden = !m.hint;
+    if (m.pw) $("password").setAttribute("autocomplete", m.pw);
+    $("password").value = ""; $("code").value = "";
+    var h = $("pitch-title"); h.textContent = m.pitch[0];
+    var em = document.createElement("em"); em.textContent = m.pitch[1]; h.appendChild(em);
+    $("pitch-text").textContent = m.text;
+    $("pitch-note").textContent = m.note;
+    var links = $("links"); links.textContent = "";
+    m.links.forEach(function (l) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = l[1];
+      b.addEventListener("click", function () { l[0] === "resend" ? resend() : setMode(l[0]); });
+      links.appendChild(b);
+    });
+    document.title = m.title + " · Trigvo";
+    if (!keepMessage) show();
+    var first = !$("email").value ? $("email") : m.rows.code ? $("code") : m.rows.password ? $("password") : $("email");
+    first.focus();
+  }
+
+  function busy(on) {
+    var b = $("go"); b.disabled = on; b.textContent = on ? MODES[mode].busy : MODES[mode].go;
+  }
+
+  function resend() {
+    var email = $("email").value.trim();
+    if (!email) { show("error", "Type your email first."); return; }
+    auth.resend(email).then(function () { show("ok", "A new code is on its way to " + email + "."); },
+      function (e) { show("error", e.message); });
+  }
+
+  $("form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var email = $("email").value.trim().toLowerCase(), password = $("password").value, code = $("code").value.trim();
+    var m = MODES[mode];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { show("error", "Type a valid email address."); $("email").focus(); return; }
+    if (m.rows.code && !code) { show("error", "Type the code from the email."); $("code").focus(); return; }
+    if (m.rows.password && !password) { show("error", "Type your password."); $("password").focus(); return; }
+    if (m.hint && password.length < 8) { show("error", "Use at least 8 characters for your password."); $("password").focus(); return; }
+    show(); busy(true);
+    var job;
+    if (mode === "login") {
+      job = auth.logIn(email, password).then(function () { location.href = next; });
+    } else if (mode === "signup") {
+      job = auth.signUp(email, password).then(function (r) {
+        if (r.UserConfirmed) { setMode("login"); show("ok", "Account created. Log in to continue."); }
+        else { setMode("confirm"); show("ok", "We sent a code to " + email + "."); }
+      });
+    } else if (mode === "confirm") {
+      job = auth.confirm(email, code).then(function () { setMode("login"); show("ok", "Email confirmed. Log in to continue."); });
+    } else if (mode === "forgot") {
+      job = auth.forgot(email).then(function () { setMode("reset"); show("ok", "If that email has an account, a code is on its way."); });
+    } else {
+      job = auth.reset(email, code, password).then(function () { setMode("login"); show("ok", "Password changed. Log in with the new one."); });
+    }
+    job.then(function () { if ($("go").disabled) busy(false); }, function (e) {
+      busy(false);
+      if (e.type === "UserNotConfirmedException") { setMode("confirm"); show("error", "Confirm your email first. We can send a new code if you need one."); return; }
+      show("error", e.message);
+    });
+  });
+
+  setMode(location.hash === "#signup" ? "signup" : "login");
+
+  if (!auth.configured()) {
+    show("error", "Login isn't connected yet. The site owner still needs to add the Cognito region and client ID in config.js.");
+    $("go").disabled = true;
+  } else {
+    auth.session().then(function (s) { if (s) location.replace(next); });
+  }
+})();
+</script>
+</body>
+</html>
