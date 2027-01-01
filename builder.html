@@ -30,6 +30,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #151210;outline-offset:3p
 <div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #4A433D">Workflows / Bookings</span><h1 style="margin: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 20px">New booking → calendar, sheet and confirmation</h1></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
+<span aria-live="polite" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4A433D">{{ saveLine }}</span>
 <span style="font-size: 14px; font-weight: 600; color: {{ onColor }}">{{ onLabel }}</span>
 <button type="button" role="switch" aria-checked="{{ on }}" aria-label="Workflow on or off" onClick="{{ toggleOn }}" style="width: 56px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center"><span style="display: block; width: 56px; height: 32px; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{ track }}"><span class="knob" style="display: block; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; margin-left: {{ shift }}"></span></span></button>
 <button type="button" onClick="{{ test }}" style="min-height: 44px; padding: 0 20px; border-radius: 10px; background: #FFFFFF; border: 1.5px solid #151210; font-size: 15px; font-weight: 600">▶ Test run</button>
@@ -91,6 +92,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #151210;outline-offset:3p
 <script src="config.js"></script>
 <script src="auth.js"></script>
 <script src="account.js"></script>
+<script src="store.js"></script>
 <script src="daloy.js"></script>
 <script>
 class Component extends DCLogic {
@@ -112,7 +114,31 @@ class Component extends DCLogic {
       ]
     };
   }
-  componentWillUnmount() { clearInterval(this.timer); }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.saveTimer); }
+  componentDidMount() {
+    const store = typeof window !== 'undefined' && window.TrigvoStore;
+    if (!store || !store.ready()) return;
+    this.store = store; this.loading = true;
+    super.setState({ save: 'loading' });
+    store.load('default').then((wf) => {
+      this.loading = false;
+      if (wf && Array.isArray(wf.steps) && wf.steps.length) super.setState({ steps: wf.steps, on: wf.on === true, selected: 0, ran: -1, save: 'saved' });
+      else super.setState({ save: 'new' });
+    }, () => { this.loading = false; this.store = null; super.setState({ save: 'loadError' }); });
+  }
+  setState(patch, done) {
+    super.setState(patch, done);
+    if (this.store && !this.loading && patch && ('steps' in patch || 'on' in patch)) this.queueSave();
+  }
+  queueSave() {
+    clearTimeout(this.saveTimer);
+    super.setState({ save: 'saving' });
+    this.saveTimer = setTimeout(() => {
+      const st = this.state;
+      this.store.save('default', { name: 'My first workflow', on: st.on === true, steps: st.steps }).then(
+        () => super.setState({ save: 'saved' }), () => super.setState({ save: 'error' }));
+    }, 700);
+  }
   test() {
     clearInterval(this.timer);
     const last = this.state.steps.length - 1;
@@ -156,6 +182,7 @@ class Component extends DCLogic {
       steps: steps, options: options, menuOpen: st.menuOpen,
       on: st.on, onLabel: st.on ? 'On' : 'Off', onColor: st.on ? '#B23A0C' : '#4A433D',
       track: st.on ? '#151210' : '#8A7D72', shift: st.on ? '24px' : '0px',
+      saveLine: ({ loading: 'loading your workflow…', new: 'not saved yet', saving: 'saving…', saved: 'saved ✓', error: 'could not save, will retry on your next change', loadError: 'could not load your saved workflow' })[st.save] || '',
       toggleOn: () => this.setState({ on: !st.on }),
       toggleMenu: () => this.setState({ menuOpen: !st.menuOpen }),
       test: () => this.test(),
