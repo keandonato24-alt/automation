@@ -4,6 +4,6 @@
    - clientId: the "Client ID" of the user pool's app client (an app client WITHOUT a client secret)
    While either value is still a placeholder, login is off and the builder stays open. */
 window.TRIGVO_CONFIG = {
-  region: "PUT_REGION_HERE",
-  clientId: "PUT_CLIENT_ID_HERE"
+  region: "ap-northeast-1",
+  clientId: "gvjhqh4758lsl35d7dt6js1p"
 };
