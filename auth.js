@@ -7,6 +7,31 @@
     return /^[a-z]{2}(-[a-z]+)+-\d$/.test(cfg.region || "") && /^[A-Za-z0-9]{10,}$/.test(cfg.clientId || "") && cfg.clientId.indexOf("PUT_") !== 0;
   }
 
+  function googleReady() {
+    return configured() && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(cfg.domain || "") && cfg.domain.indexOf("put_") !== 0;
+  }
+
+  function b64url(bytes) {
+    var s = ""; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function randomString(n) {
+    var bytes = new Uint8Array(n); crypto.getRandomValues(bytes); return b64url(bytes);
+  }
+  function token(params) {
+    var body = Object.keys(params).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+    return fetch("https://" + cfg.domain + "/oauth2/token", {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || !data.access_token) throw fail("OAuth", "Google sign-in didn't finish (" + (data.error || res.status) + "). Please try again.");
+        return { IdToken: data.id_token, AccessToken: data.access_token, RefreshToken: data.refresh_token, ExpiresIn: data.expires_in };
+      }, function () { throw fail("OAuth", "Google sign-in didn't finish. Please try again."); });
+    }, function () {
+      throw fail("Network", "Can't reach the login service. Check your connection and try again.");
+    });
+  }
+
   var FRIENDLY = {
     UsernameExistsException: "An account with this email already exists. Try logging in instead.",
     UserNotFoundException: "Wrong email or password.",
@@ -67,7 +92,8 @@
       idToken: result.IdToken, accessToken: result.AccessToken,
       refreshToken: result.RefreshToken || (previous && previous.refreshToken) || "",
       expiresAt: Date.now() + (result.ExpiresIn || 3600) * 1000,
-      email: claims.email || (previous && previous.email) || ""
+      email: claims.email || (previous && previous.email) || "",
+      via: (previous && previous.via) || "password"
     };
     write(s); return s;
   }
@@ -91,6 +117,38 @@
           return keep(data.AuthenticationResult, { email: email });
         });
     },
+    googleReady: googleReady,
+
+    /* Sends the browser to Google (through Cognito). The visitor comes back to this same page with ?code=... */
+    startGoogle: function (next) {
+      if (!googleReady()) return Promise.reject(fail("NotConfigured", "Google sign-in isn't connected yet."));
+      if (!window.crypto || !crypto.subtle) return Promise.reject(fail("OAuth", "Google sign-in needs a secure (https) page."));
+      var verifier = randomString(48), state = randomString(24);
+      var redirect = location.origin + location.pathname;
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)).then(function (hash) {
+        sessionStorage.setItem("trigvo.oauth", JSON.stringify({ verifier: verifier, state: state, redirect: redirect, next: next || "" }));
+        var q = {
+          identity_provider: "Google", response_type: "code", client_id: cfg.clientId, redirect_uri: redirect,
+          scope: "openid email", state: state, code_challenge: b64url(new Uint8Array(hash)), code_challenge_method: "S256"
+        };
+        location.assign("https://" + cfg.domain + "/oauth2/authorize?" + Object.keys(q).map(function (k) { return k + "=" + encodeURIComponent(q[k]); }).join("&"));
+      });
+    },
+
+    /* Call on page load. Resolves to null when this isn't a return from Google, or to { session, next } when it is. */
+    finishGoogle: function () {
+      var p = new URLSearchParams(location.search);
+      if (!p.get("code") && !p.get("error")) return Promise.resolve(null);
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem("trigvo.oauth") || "null"); } catch (err) { saved = null; }
+      sessionStorage.removeItem("trigvo.oauth");
+      history.replaceState(null, "", location.pathname);
+      if (p.get("error")) return Promise.reject(fail("OAuth", "Google sign-in was cancelled or refused. " + (p.get("error_description") || "")));
+      if (!saved || saved.state !== p.get("state")) return Promise.reject(fail("OAuth", "Google sign-in couldn't be verified. Please try again."));
+      return token({ grant_type: "authorization_code", client_id: cfg.clientId, code: p.get("code"), redirect_uri: saved.redirect, code_verifier: saved.verifier })
+        .then(function (result) { return { session: keep(result, { via: "google" }), next: saved.next }; });
+    },
+
     forgot: function (email) {
       return call("ForgotPassword", { ClientId: cfg.clientId, Username: email });
     },
@@ -104,10 +162,14 @@
       if (!s || !s.accessToken) return Promise.resolve(null);
       if (s.expiresAt - Date.now() > 60000) return Promise.resolve(s);
       if (!s.refreshToken) { write(null); return Promise.resolve(null); }
-      return call("InitiateAuth", { AuthFlow: "REFRESH_TOKEN_AUTH", ClientId: cfg.clientId, AuthParameters: { REFRESH_TOKEN: s.refreshToken } })
-        .then(function (data) {
-          if (!data.AuthenticationResult) { write(null); return null; }
-          return keep(data.AuthenticationResult, s);
+      var renew = s.via === "google" && googleReady()
+        ? token({ grant_type: "refresh_token", client_id: cfg.clientId, refresh_token: s.refreshToken })
+        : call("InitiateAuth", { AuthFlow: "REFRESH_TOKEN_AUTH", ClientId: cfg.clientId, AuthParameters: { REFRESH_TOKEN: s.refreshToken } })
+            .then(function (data) { return data.AuthenticationResult || null; });
+      return renew
+        .then(function (result) {
+          if (!result) { write(null); return null; }
+          return keep(result, s);
         }, function (err) {
           if (err.type === "Network") return s;
           write(null); return null;

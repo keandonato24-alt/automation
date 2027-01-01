@@ -31,6 +31,11 @@ input{min-height:50px;padding:0 14px;border:2px solid #151210;border-radius:12px
 .go{min-height:54px;margin-top:4px;border:2px solid #151210;border-radius:999px;background:#F2541B;color:#151210;font:700 17px Sora,sans-serif;cursor:pointer;box-shadow:4px 4px 0 #151210;transition:transform .15s,box-shadow .15s}
 .go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #151210}
 .go[disabled]{background:#E4E0D8;color:#4A433D;cursor:progress;box-shadow:none;transform:none}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0 16px;font-size:13px;color:#4A433D}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#D9D5CC}
+.google{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;border:2px solid #151210;border-radius:999px;background:#FFFFFF;color:#151210;font:600 16px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.google:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #151210}
+.google .g{width:26px;height:26px;border-radius:50%;border:2px solid #151210;display:flex;align-items:center;justify-content:center;font:700 14px Sora,sans-serif}
 .links{margin:20px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
 .links button{min-height:44px;padding:0;border:0;background:none;font:600 15px 'Plus Jakarta Sans',system-ui,sans-serif;color:#151210;text-decoration:underline;cursor:pointer}
 .links button:hover{color:#B23A0C}
@@ -40,7 +45,7 @@ input{min-height:50px;padding:0 14px;border:2px solid #151210;border-radius:12px
 [hidden]{display:none!important}
 footer{background:#151210;color:#BEB6AD}
 footer .wrap{padding-top:26px;padding-bottom:26px;font-size:14px}
-@media (prefers-reduced-motion: reduce){.go{transition:none}}
+@media (prefers-reduced-motion: reduce){.go,.google{transition:none}}
 @media (max-width:520px){.card{padding:24px;box-shadow:5px 5px 0 #151210;transform:none}}
 </style>
 </head>
@@ -78,6 +83,11 @@ footer .wrap{padding-top:26px;padding-bottom:26px;font-size:14px}
 </label>
 <button class="go" id="go" type="submit">Log in</button>
 </form>
+
+<div id="google-box" hidden>
+<p class="or">or</p>
+<button class="google" id="google" type="button"><span class="g" aria-hidden="true">G</span>Continue with Google</button>
+</div>
 
 <div class="links" id="links"></div>
 </section>
@@ -137,6 +147,7 @@ footer .wrap{padding-top:26px;padding-bottom:26px;font-size:14px}
     $("row-email").hidden = !m.rows.email;
     $("row-code").hidden = !m.rows.code;
     $("row-password").hidden = !m.rows.password;
+    $("google-box").hidden = !(auth.googleReady() && (name === "login" || name === "signup"));
     $("pw-hint").hidden = !m.hint;
     if (m.pw) $("password").setAttribute("autocomplete", m.pw);
     $("password").value = ""; $("code").value = "";
@@ -198,13 +209,24 @@ footer .wrap{padding-top:26px;padding-bottom:26px;font-size:14px}
     });
   });
 
+  $("google").addEventListener("click", function () {
+    show(); $("google").disabled = true;
+    auth.startGoogle(next).then(null, function (e) { $("google").disabled = false; show("error", e.message); });
+  });
+
   setMode(location.hash === "#signup" ? "signup" : "login");
 
   if (!auth.configured()) {
     show("error", "Login isn't connected yet. The site owner still needs to add the Cognito region and client ID in config.js.");
     $("go").disabled = true;
   } else {
-    auth.session().then(function (s) { if (s) location.replace(next); });
+    auth.finishGoogle().then(function (done) {
+      if (done) {
+        location.replace(ALLOWED_NEXT.indexOf(done.next) === -1 ? "builder.html" : done.next);
+        return;
+      }
+      return auth.session().then(function (s) { if (s) location.replace(next); });
+    }, function (e) { show("error", e.message); });
   }
 })();
 </script>
