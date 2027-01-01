@@ -5,14 +5,15 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trigvo apps</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Sora:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#FBF6EE;background:#0F0C0B}
-a{color:#FBF6EE}a:hover{color:#FFB38A}
-button{font-family:inherit;cursor:pointer;color:#FBF6EE}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#151210;background:#FAFAF7}
+a{color:#151210}a:hover{color:#B23A0C}
+button{font-family:inherit;cursor:pointer;color:#151210}
 h1,h2,h3{font-family:Sora,sans-serif;font-weight:600}
-a:focus-visible,button:focus-visible{outline:2px solid #FBF6EE;outline-offset:3px}
-.cell{transition:background .15s}.cell:hover{background:#141010;color:#FBF6EE}
+.press{transition:transform .15s,box-shadow .15s}a.press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #151210;color:#FAFAF7}
+a:focus-visible,button:focus-visible{outline:2px solid #151210;outline-offset:3px}
+.cell{transition:background .15s}.cell:hover{background:#F1EFEA;color:#151210}
 @media (prefers-reduced-motion: reduce){.cell{transition:none}}
 </style>
 <style>.redraw .up,.redraw .line{animation:none}</style>
@@ -20,49 +21,47 @@ a:focus-visible,button:focus-visible{outline:2px solid #FBF6EE;outline-offset:3p
 <body>
 <div id="app"></div>
 <template id="page-template">
-<div style="background: #0F0C0B; min-height: 100vh">
+<div style="background: #FAFAF7; min-height: 100vh">
 
-<header style="position: relative; max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FBF6EE; padding: 6px 0"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 48 48" fill="none"><rect x=".5" y=".5" width="47" height="47" rx="10.500" fill="#FFFDF8" stroke="#E5DFD3"/><circle cx="12" cy="36" r="3.500" fill="#F9B79B"/><circle cx="21" cy="27" r="5.500" fill="#F5824F"/><circle cx="33" cy="15" r="8.500" fill="#F2541B"/></svg><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 23px; letter-spacing: -0.04em">trigvo</span></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; padding: 4px; border: 1px solid #2E2622; border-radius: 999px; background: rgba(24,19,17,0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-size: 14px; font-weight: 500">
-<a href="index.html" style="padding: 11px 16px; color: #FBF6EE; text-decoration: none; border-radius: 999px">Product</a>
-<a href="templates.html" style="padding: 11px 16px; color: #FBF6EE; text-decoration: none; border-radius: 999px">Templates</a>
-<a href="apps.html" aria-current="page" style="padding: 11px 16px; background: rgba(242,84,27,0.2); color: #FFB38A; text-decoration: none; border-radius: 999px">Apps</a>
-<a href="pricing.html" style="padding: 11px 16px; color: #FBF6EE; text-decoration: none; border-radius: 999px">Pricing</a>
+<header style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; padding: 6px 0"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 48 48" fill="none"><rect x=".5" y=".5" width="47" height="47" rx="10.500" fill="#FFFFFF" stroke="#D9D5CC"/><circle cx="12" cy="36" r="3.500" fill="#F9B79B"/><circle cx="21" cy="27" r="5.500" fill="#F5824F"/><circle cx="33" cy="15" r="8.500" fill="#F2541B"/></svg><span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 23px; letter-spacing: -0.04em">trigvo</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: 15px; font-weight: 500">
+<a href="index.html" style="padding: 13px 14px; text-decoration: none">How it works</a>
+<a href="templates.html" style="padding: 13px 14px; text-decoration: none">Templates</a>
+<a href="apps.html" aria-current="page" style="padding: 13px 14px; font-weight: 700; text-decoration: underline wavy #F2541B; text-underline-offset: 7px">Apps</a>
+<a href="pricing.html" style="padding: 13px 14px; text-decoration: none">Pricing</a>
+<a href="builder.html" style="padding: 13px 14px; text-decoration: none">Log in</a>
+<a class="press" href="builder.html" style="margin-left: 6px; padding: 12px 20px; border-radius: 999px; background: #151210; color: #FAFAF7; text-decoration: none; font-weight: 600">Start free</a>
 </nav>
-<div style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">
-<a href="builder.html" style="padding: 12px 14px; color: #FBF6EE; text-decoration: none">Log in</a>
-<a href="builder.html" style="padding: 12px 20px; border-radius: 999px; background: #F2541B; color: #160C07; text-decoration: none">Start free</a>
-</div>
 </header>
 
 <main style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 112px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px">
-<h1 style="margin: 0; flex: 1 1 480px; font-weight: 700; font-size: clamp(44px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.035em">Apps</h1>
-<p style="margin: 0; flex: 1 1 340px; max-width: 460px; font-size: 17px; line-height: 1.55; color: #B9ADA3">Connect the tools you already pay for. Each app can start a workflow, take a step in one, or both.</p>
+<h1 style="margin: 0; flex: 1 1 480px; font-weight: 700; font-size: clamp(44px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.05em">Apps it <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: -0.02em; color: #E2470F">already talks to.</span></h1>
+<p style="margin: 0; flex: 1 1 340px; max-width: 460px; font-size: 17px; line-height: 1.55; color: #4A433D">Connect the tools you already pay for. Each app can start a workflow, take a step in one, or both.</p>
 </div>
 <div style="margin-top: 56px; display: flex; flex-direction: column; gap: 56px">
 <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
-<section style="display: flex; flex-wrap: wrap; gap: 16px 48px; border-top: 1px solid #4A403A; padding-top: 20px">
-<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">{{ g.name }}</h2><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #B9ADA3">{{ g.note }}</p></div>
-<ul style="flex: 3.2 1 620px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); border-left: 1px solid #2E2622; border-top: 1px solid #2E2622">
+<section style="display: flex; flex-wrap: wrap; gap: 16px 48px; border-top: 1px solid #151210; padding-top: 20px">
+<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">{{ g.name }}</h2><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4A433D">{{ g.note }}</p></div>
+<ul style="flex: 3.2 1 620px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); border-left: 1px solid #D9D5CC; border-top: 1px solid #D9D5CC">
 <sc-for list="{{ g.apps }}" as="a" hint-placeholder-count="3">
-<li><a class="cell" href="builder.html" style="height: 100%; box-sizing: border-box; padding: 20px; border-right: 1px solid #2E2622; border-bottom: 1px solid #2E2622; text-decoration: none; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 700; font-size: 19px; letter-spacing: -0.01em">{{ a.name }}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #FFB38A">{{ a.role }}</span></span><span style="font-size: 14px; line-height: 1.5; color: #B9ADA3">{{ a.does }}</span></a></li>
+<li><a class="cell" href="builder.html" style="height: 100%; box-sizing: border-box; padding: 20px; border-right: 1px solid #D9D5CC; border-bottom: 1px solid #D9D5CC; text-decoration: none; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-weight: 700; font-size: 19px; letter-spacing: -0.01em">{{ a.name }}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #B23A0C">{{ a.role }}</span></span><span style="font-size: 14px; line-height: 1.5; color: #4A433D">{{ a.does }}</span></a></li>
 </sc-for>
 </ul>
 </section>
 </sc-for>
 </div>
-<div style="margin-top: 72px; padding: 40px; border: 1px solid #4A403A; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.03em">Your app isn't here yet?</p><p style="margin: 0; font-size: 16px; color: #B9ADA3">Anything with an API works through Webhooks. Or tell us which app to add next.</p></div>
-<a href="builder.html" style="padding: 15px 24px; background: #FBF6EE; color: #0F0C0B; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 4px">Request an app →</a>
+<div style="margin-top: 72px; padding: 40px; border: 1px solid #151210; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-weight: 700; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.03em">Your app isn't here yet?</p><p style="margin: 0; font-size: 16px; color: #4A433D">Anything with an API works through Webhooks. Or tell us which app to add next.</p></div>
+<a href="builder.html" style="padding: 15px 24px; background: #151210; color: #FAFAF7; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 999px">Request an app →</a>
 </div>
 </main>
 
-<footer style="background: #0F0C0B; color: #B9ADA3; border-top: 1px solid #2E2622">
-<div style="max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">© [YEAR] Trigvo</span>
-<span style="display: flex; flex-wrap: wrap; gap: 0 24px"><a href="index.html" style="padding: 12px 0; color: #B9ADA3">Home</a><a href="apps.html" style="padding: 12px 0; color: #B9ADA3">Apps</a><a href="pricing.html" style="padding: 12px 0; color: #B9ADA3">Pricing</a></span>
+<footer style="background: #151210; color: #BEB6AD; border-top: 1px solid #3A342F">
+<div style="max-width: 1240px; margin: 0 auto; padding: 26px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px">
+<span>© {{ year }} Trigvo</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 24px"><a href="templates.html" style="padding: 12px 0; color: #BEB6AD">Templates</a><a href="apps.html" style="padding: 12px 0; color: #BEB6AD">Apps</a><a href="pricing.html" style="padding: 12px 0; color: #BEB6AD">Pricing</a></span>
 </div>
 </footer>
 </div>
@@ -94,7 +93,7 @@ class Component extends DCLogic {
         a('Delay', 'logic', 'Wait minutes, hours or days.'),
         a('AI step', 'action', 'Summarise, sort or draft text.')] }
     ];
-    return { groups: groups };
+    return { year: new Date().getFullYear(), groups: groups };
   }
 }
 mountPage(Component);
