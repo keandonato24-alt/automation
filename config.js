@@ -11,5 +11,5 @@ window.TRIGVO_CONFIG = {
   region: "ap-northeast-1",
   clientId: "gvjhqh4758lsl35d7dt6js1p",
   domain: "ap-northeast-1mkffbe9tl.auth.ap-northeast-1.amazoncognito.com",
-  apiUrl: "PUT_API_URL_HERE"
+  apiUrl: "https://imgebt7bfuwhnswcou7tzmw2fi0ntkgt.lambda-url.ap-northeast-1.on.aws"
 };
