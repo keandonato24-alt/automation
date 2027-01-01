@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daloy workflow builder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#201515;background:#F6F1E7}
+a{color:#201515}a:hover{color:#A6330B}
+button{font-family:inherit;cursor:pointer;color:#201515}
+a:focus-visible,button:focus-visible{outline:3px solid #201515;outline-offset:3px}
+.up{animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.node{transition:transform .2s,box-shadow .2s,border-color .2s}.node:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(15,17,21,.1)}
+.knob{transition:margin-left .2s}
+@media (prefers-reduced-motion: reduce){.up{animation:none}.node,.knob{transition:none}}
+</style>
+<style>.redraw .up,.redraw .line{animation:none}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page-template">
+<div style="background: #F6F1E7; min-height: 100vh; display: flex; flex-direction: column">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E5DFD3; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px">
+<a href="index.html" aria-label="Daloy home" style="display: flex; align-items: center; padding: 7px 0"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="9" fill="#201515"/><path d="M8 11h6a4 4 0 014 4v0a4 4 0 004 4h0" stroke="#FF7A3D" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="11" r="2.2" fill="#FFFFFF"/><circle cx="22" cy="19" r="2.2" fill="#FFFFFF"/></svg></a>
+<div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #4F4540">Workflows / Bookings</span><h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px">New booking → calendar, sheet and confirmation</h1></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">
+<span style="font-size: 14px; font-weight: 600; color: {{ onColor }}">{{ onLabel }}</span>
+<button type="button" role="switch" aria-checked="{{ on }}" aria-label="Workflow on or off" onClick="{{ toggleOn }}" style="width: 56px; height: 44px; padding: 0; border: 0; background: transparent; display: flex; align-items: center"><span style="display: block; width: 56px; height: 32px; box-sizing: border-box; padding: 3px; border-radius: 999px; background: {{ track }}"><span class="knob" style="display: block; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; margin-left: {{ shift }}"></span></span></button>
+<button type="button" onClick="{{ test }}" style="min-height: 44px; padding: 0 20px; border-radius: 4px; background: #FFFFFF; border: 1.5px solid #201515; font-size: 15px; font-weight: 600">▶ Test run</button>
+<button type="button" style="min-height: 44px; padding: 0 22px; border-radius: 4px; background: #201515; border: 0; color: #FFFFFF; font-size: 15px; font-weight: 600">Publish</button>
+</div>
+</header>
+
+<div style="flex: 1; display: flex; flex-wrap: wrap">
+<main aria-label="Workflow steps" style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; padding: 40px 24px 56px; background-image: radial-gradient(#CFC5B8 1.2px, transparent 1.2px); background-size: 22px 22px; display: flex; flex-direction: column; align-items: center">
+<sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
+<p class="up" role="status" style="margin: 0 0 24px; padding: 10px 18px; border-radius: 999px; background: #201515; color: #FFFFFF; font-size: 14px; font-weight: 500">{{ resultLine }}</p>
+</sc-if>
+<ol style="margin: 0; padding: 0; list-style: none; width: 100%; max-width: 520px; display: flex; flex-direction: column; align-items: center">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<li class="up" style="width: 100%; display: flex; flex-direction: column; align-items: center">
+<sc-if value="{{ s.notFirst }}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" style="width: 2px; height: 34px; background: #201515"></span>
+</sc-if>
+<button class="node" type="button" aria-pressed="{{ s.selected }}" onClick="{{ s.pick }}" style="width: 100%; text-align: left; padding: 18px 20px; border-radius: 8px; background: #FFFFFF; border: 2px solid {{ s.bd }}; display: flex; align-items: center; gap: 16px">
+<span aria-hidden="true" style="flex: 0 0 48px; height: 48px; border-radius: 6px; background: {{ s.tile }}; color: {{ s.tileFg }}; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 20px">{{ s.num }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #4F4540">{{ s.kind }} · {{ s.app }}</span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 19px">{{ s.title }}</span></span>
+<span style="flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; background: {{ s.chipBg }}; color: {{ s.chipFg }}; font-size: 12px; font-weight: 600">{{ s.status }}</span>
+</button>
+</li>
+</sc-for>
+</ol>
+<span aria-hidden="true" style="width: 2px; height: 34px; background: #201515"></span>
+<button type="button" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; background: #FF7A3D; border: 2px solid #201515; font-size: 15px; font-weight: 600">+ Add a step</button>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<ul class="up" style="margin: 14px 0 0; padding: 8px; list-style: none; width: 100%; max-width: 520px; box-sizing: border-box; border-radius: 8px; background: #FFFFFF; border: 1px solid #E5DFD3; box-shadow: 0 22px 48px rgba(15,17,21,0.14); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+<li><button type="button" onClick="{{ o.add }}" style="width: 100%; min-height: 56px; text-align: left; padding: 10px 14px; border-radius: 4px; background: #F6F1E7; border: 1px solid #E5DFD3; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #4F4540">{{ o.app }}</span><span style="font-size: 15px; font-weight: 600">{{ o.title }}</span></button></li>
+</sc-for>
+</ul>
+</sc-if>
+</main>
+
+<aside aria-label="Step settings" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: 28px 24px; background: #FFFFFF; border-left: 1px solid #E5DFD3; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #201515">{{ selKind }} · {{ selApp }}</span>
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.1; letter-spacing: -0.02em">{{ selTitle }}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4F4540">{{ selDetail }}</p>
+</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{ fields }}" as="f" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px"><dt style="font-size: 13px; font-weight: 600">{{ f.label }}</dt><dd style="margin: 0; padding: 13px 14px; border-radius: 4px; border: 1.5px solid #CFC5B8; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span>{{ f.text }}</span><sc-if value="{{ f.hasPill }}" hint-placeholder-val="{{ true }}"><span style="padding: 4px 10px; border-radius: 8px; background: #FFF3EA; border: 1px solid #FFD9BF; color: #A6330B; font-size: 13px; font-weight: 600">{{ f.pill }}</span></sc-if></dd></div>
+</sc-for>
+</dl>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{ test }}" style="flex: 1 1 140px; min-height: 48px; border-radius: 4px; background: #201515; border: 0; color: #FFFFFF; font-size: 15px; font-weight: 600">Test this step</button>
+<sc-if value="{{ canRemove }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ remove }}" style="flex: 1 1 140px; min-height: 48px; border-radius: 4px; background: #FFFFFF; border: 1.5px solid #CFC5B8; font-size: 15px; font-weight: 600">Remove step</button>
+</sc-if>
+</div>
+</aside>
+</div>
+</div>
+</template>
+<script src="daloy.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const f = (label, text, pill) => ({ label: label, text: text, pill: pill || '', hasPill: !!pill });
+    this.f = f;
+    this.state = {
+      on: false, selected: 0, menuOpen: false, ran: -1,
+      steps: [
+        { kind: 'TRIGGER', app: 'Google Forms', title: 'New booking form response', detail: 'Starts the workflow every time a customer submits the booking form.',
+          fields: [f('Form', 'Booking form'), f('Check for new responses', 'Instantly')] },
+        { kind: 'ACTION', app: 'Google Calendar', title: 'Create calendar event', detail: 'Blocks the chosen time so nobody else can book it.',
+          fields: [f('Calendar', 'Bookings'), f('Event title', 'Booking for', 'Customer name'), f('Start time', '', 'Chosen date and time')] },
+        { kind: 'ACTION', app: 'Google Sheets', title: 'Add row to spreadsheet', detail: 'Keeps a running list of every booking.',
+          fields: [f('Spreadsheet', 'Bookings log'), f('Row values', '', 'Name, mobile, service, time')] },
+        { kind: 'ACTION', app: 'Gmail', title: 'Send confirmation email', detail: 'Tells the customer their slot is confirmed.',
+          fields: [f('To', '', 'Customer email'), f('Subject', 'Your booking is confirmed'), f('Message', 'See you on', 'Chosen date and time')] }
+      ]
+    };
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  test() {
+    clearInterval(this.timer);
+    const last = this.state.steps.length - 1;
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) { this.setState({ ran: last, menuOpen: false }); return; }
+    this.setState({ ran: 0, menuOpen: false });
+    this.timer = setInterval(() => {
+      if (this.state.ran >= last) { clearInterval(this.timer); return; }
+      this.setState({ ran: this.state.ran + 1 });
+    }, 550);
+  }
+  renderVals() {
+    const st = this.state, f = this.f;
+    const steps = st.steps.map((s, i) => {
+      const done = i <= st.ran, sel = st.selected === i, trig = i === 0;
+      return Object.assign({}, s, {
+        num: i + 1, notFirst: i > 0, selected: sel,
+        bd: sel ? '#201515' : '#E5DFD3',
+        tile: trig ? '#201515' : '#201515', tileFg: trig ? '#FFFFFF' : '#FF7A3D',
+        status: done ? 'Success ✓' : 'Ready',
+        chipBg: done ? '#FF7A3D' : '#F6F1E7', chipFg: done ? '#201515' : '#4F4540',
+        pick: () => this.setState({ selected: i })
+      });
+    });
+    const add = (app, title, detail, fields) => ({
+      app: app, title: title,
+      add: () => this.setState({
+        steps: st.steps.concat([{ kind: 'ACTION', app: app, title: title, detail: detail, fields: fields }]),
+        selected: st.steps.length, menuOpen: false, ran: -1
+      })
+    });
+    const options = [
+      add('SMS', 'Send SMS reminder', 'Texts the customer before the appointment.', [f('To', '', 'Customer mobile'), f('Send', '24 hours before', 'Chosen date and time')]),
+      add('AI step', 'Write a personal reply', 'Drafts a friendly message from the booking details.', [f('Instruction', 'Thank the customer and mention', 'Service')]),
+      add('Delay', 'Wait 1 day', 'Pauses the workflow before the next step.', [f('Wait for', '1 day')]),
+      add('Slack', 'Notify the team', 'Posts the new booking in your team channel.', [f('Channel', '#bookings'), f('Message', 'New booking from', 'Customer name')])
+    ];
+    const sel = st.steps[Math.min(st.selected, st.steps.length - 1)];
+    const finished = st.ran >= st.steps.length - 1;
+    return {
+      steps: steps, options: options, menuOpen: st.menuOpen,
+      on: st.on, onLabel: st.on ? 'On' : 'Off', onColor: st.on ? '#A6330B' : '#4F4540',
+      track: st.on ? '#201515' : '#8A7D72', shift: st.on ? '24px' : '0px',
+      toggleOn: () => this.setState({ on: !st.on }),
+      toggleMenu: () => this.setState({ menuOpen: !st.menuOpen }),
+      test: () => this.test(),
+      hasResult: st.ran >= 0,
+      resultLine: finished ? 'Test run finished · all ' + st.steps.length + ' steps succeeded' : 'Running step ' + (st.ran + 1) + ' of ' + st.steps.length + '…',
+      selKind: sel.kind, selApp: sel.app, selTitle: sel.title, selDetail: sel.detail, fields: sel.fields,
+      canRemove: st.selected > 0,
+      remove: () => this.setState({ steps: st.steps.filter((x, i) => i !== st.selected), selected: st.selected - 1, ran: -1 })
+    };
+  }
+}
+mountPage(Component);
+</script>
+</body>
+</html>

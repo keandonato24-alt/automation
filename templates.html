@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daloy templates</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#201515;background:#FFFDF8}
+a{color:#201515}a:hover{color:#A6330B}
+button{font-family:inherit;cursor:pointer;color:#201515}
+a:focus-visible,button:focus-visible{outline:2px solid #201515;outline-offset:3px}
+.cell{transition:background .15s}.cell:hover{background:#F6F1E7;color:#201515}
+@media (prefers-reduced-motion: reduce){.cell{transition:none}}
+</style>
+<style>.redraw .up,.redraw .line{animation:none}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page-template">
+<div style="background: #FFFDF8; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #E5DFD3">
+<div style="max-width: 1280px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px">
+<a href="index.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; padding: 10px 0"><span aria-hidden="true" style="width: 14px; height: 14px; background: #F2541B"></span><span style="font-weight: 700; font-size: 22px; letter-spacing: -0.03em">daloy</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 500">
+<a href="index.html" style="padding: 14px 12px; text-decoration: none">Product</a>
+<a href="templates.html" aria-current="page" style="padding: 14px 12px; text-decoration: none; box-shadow: inset 0 -2px 0 #F2541B">Templates</a>
+<a href="apps.html" style="padding: 14px 12px; text-decoration: none">Apps</a>
+<a href="pricing.html" style="padding: 14px 12px; text-decoration: none">Pricing</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="builder.html" style="padding: 14px 12px; text-decoration: none">Log in</a>
+<a href="builder.html" style="padding: 12px 18px; background: #F2541B; color: #201515; text-decoration: none; font-weight: 600; border-radius: 4px">Sign up free</a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 112px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px">
+<h1 style="margin: 0; flex: 1 1 480px; font-weight: 700; font-size: clamp(44px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.035em">Templates</h1>
+<p style="margin: 0; flex: 1 1 340px; max-width: 460px; font-size: 17px; line-height: 1.55; color: #4F4540">Workflows other people already use. Pick one, connect your accounts, switch it on. Change any step later.</p>
+</div>
+
+<div role="group" aria-label="Filter by category" style="margin-top: 48px; display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid #201515">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="min-height: 44px; padding: 0 16px; border-radius: 4px; border: 1px solid #201515; background: {{ c.bg }}; color: {{ c.fg }}; font-size: 14px; font-weight: 600">{{ c.name }}</button>
+</sc-for>
+<span aria-live="polite" style="margin-left: auto; align-self: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4F4540">{{ countLine }}</span>
+</div>
+
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); border-left: 1px solid #E5DFD3">
+<sc-for list="{{ shown }}" as="t" hint-placeholder-count="9">
+<li><a class="cell" href="builder.html" style="height: 100%; box-sizing: border-box; padding: 26px 24px 22px; border-right: 1px solid #E5DFD3; border-bottom: 1px solid #E5DFD3; text-decoration: none; display: flex; flex-direction: column; gap: 14px; min-height: 190px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A6330B">{{ t.apps }}</span>
+<span style="font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -0.02em">{{ t.title }}</span>
+<span style="margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px"><span style="color: #4F4540">{{ t.cat }} · {{ t.steps }} steps</span><span style="font-weight: 600">Use →</span></span>
+</a></li>
+</sc-for>
+</ul>
+
+<div style="margin-top: 72px; padding: 40px; background: #201515; color: #FFFDF8; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+<p style="margin: 0; flex: 1 1 420px; font-weight: 700; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.1; letter-spacing: -0.03em">Can't find yours? Describe it and we'll draft the workflow.</p>
+<a href="builder.html" style="padding: 15px 24px; background: #F2541B; color: #201515; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 4px">Start from scratch →</a>
+</div>
+</main>
+
+<footer style="background: #201515; color: #CFC5B8; border-top: 1px solid #4F4540">
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; font-size: 14px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">© [YEAR] Daloy</span>
+<span style="display: flex; flex-wrap: wrap; gap: 0 24px"><a href="index.html" style="padding: 12px 0; color: #CFC5B8">Home</a><a href="apps.html" style="padding: 12px 0; color: #CFC5B8">Apps</a><a href="pricing.html" style="padding: 12px 0; color: #CFC5B8">Pricing</a></span>
+</div>
+</footer>
+</div>
+</template>
+<script src="daloy.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cat: 'All' }; }
+  renderVals() {
+    const t = (apps, title, cat, steps) => ({ apps: apps, title: title, cat: cat, steps: steps });
+    const all = [
+      t('Forms → Calendar', 'Turn every booking form into a calendar event', 'Bookings', 3),
+      t('Calendar → SMS', 'Text customers a reminder the day before', 'Bookings', 2),
+      t('Messenger → Sheets', 'Log new customer inquiries in a spreadsheet', 'Sales', 2),
+      t('Forms → Gmail', 'Reply to every new lead within a minute', 'Sales', 3),
+      t('Gmail → AI step', 'Draft replies to the questions you always get', 'Support', 3),
+      t('Forms → Slack', 'Send urgent complaints straight to the team', 'Support', 2),
+      t('Schedule → Gmail', 'Chase unpaid invoices every Monday morning', 'Finance', 4),
+      t('Webhooks → Telegram', 'Get a message for every new payment', 'Finance', 2),
+      t('Sheets → Gmail', 'Email a weekly sales summary to the owner', 'Finance', 3),
+      t('Shopify → Slack', 'Tell the team when stock runs low', 'Inventory', 2),
+      t('Shopify → Sheets', 'Keep a running sheet of every order', 'Inventory', 2),
+      t('Schedule → Sheets', 'Count stock on hand at the end of each day', 'Inventory', 3)
+    ];
+    const names = ['All', 'Bookings', 'Sales', 'Support', 'Finance', 'Inventory'];
+    const cats = names.map((name) => ({
+      name: name, on: this.state.cat === name,
+      bg: this.state.cat === name ? '#201515' : '#FFFDF8',
+      fg: this.state.cat === name ? '#FFFDF8' : '#201515',
+      pick: () => this.setState({ cat: name })
+    }));
+    const shown = all.filter((x) => this.state.cat === 'All' || x.cat === this.state.cat);
+    return { cats: cats, shown: shown, countLine: shown.length + ' of ' + all.length + ' shown' };
+  }
+}
+mountPage(Component);
+</script>
+</body>
+</html>

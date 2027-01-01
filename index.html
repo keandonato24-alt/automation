@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daloy automation platform</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#201515;background:#FFFDF8}
+html{scroll-behavior:smooth}
+a{color:#201515}a:hover{color:#A6330B}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #201515;outline-offset:3px}
+.line{animation:line .5s ease-out both}
+@keyframes line{from{opacity:0;transform:translateX(-8px)}}
+.live{animation:live 1.6s ease-in-out infinite}
+@keyframes live{50%{opacity:.25}}
+.rowlink{transition:background .15s}.rowlink:hover{background:#F6F1E7;color:#201515}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.line,.live{animation:none}.rowlink{transition:none}}
+</style>
+<style>.redraw .up,.redraw .line{animation:none}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page-template">
+<div style="background: #FFFDF8; min-height: 100vh; overflow: hidden">
+
+<header style="border-bottom: 1px solid #E5DFD3">
+<div style="max-width: 1280px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px">
+<a href="#top" style="display: flex; align-items: center; gap: 8px; text-decoration: none; padding: 10px 0"><span aria-hidden="true" style="width: 14px; height: 14px; background: #F2541B"></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -0.03em">daloy</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 500">
+<a href="#product" style="padding: 14px 12px; text-decoration: none">Product</a>
+<a href="templates.html" style="padding: 14px 12px; text-decoration: none">Templates</a>
+<a href="apps.html" style="padding: 14px 12px; text-decoration: none">Apps</a>
+<a href="pricing.html" style="padding: 14px 12px; text-decoration: none">Pricing</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500">
+<a href="builder.html" style="padding: 14px 12px; text-decoration: none">Log in</a>
+<a href="builder.html" style="padding: 12px 18px; background: #F2541B; color: #201515; text-decoration: none; font-weight: 600; border-radius: 4px">Sign up free</a>
+</div>
+</div>
+</header>
+
+<main id="top">
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 56px">
+<div style="flex: 1 1 440px; min-width: 0; padding-bottom: 72px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<h1 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(44px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.035em">Your apps should talk to each other. Now they do.</h1>
+<p style="margin: 0; max-width: 470px; font-size: 18px; line-height: 1.55; color: #4F4540">Daloy connects the tools your business already runs on and moves the work between them. A booking comes in, the calendar updates, the customer gets a message. Nobody copies and pastes.</p>
+<form style="margin-top: 8px; width: 100%; max-width: 470px; display: flex; flex-wrap: wrap; gap: 8px">
+<label style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #4F4540">Work email<input type="email" autocomplete="email" placeholder="you@company.com" style="min-height: 50px; box-sizing: border-box; padding: 0 14px; border: 1px solid #201515; border-radius: 4px; background: #FFFFFF; font: 400 16px 'Plus Jakarta Sans', sans-serif; color: #201515"></label>
+<a href="builder.html" style="align-self: flex-end; min-height: 50px; box-sizing: border-box; padding: 14px 22px; background: #201515; color: #FFFDF8; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 4px">Start free</a>
+</form>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4F4540">Free plan. No card. Cancel whenever.</p>
+</div>
+
+<div aria-label="A workflow running" role="img" style="flex: 1.25 1 520px; min-width: 0; margin-right: -96px; border: 1px solid #201515; border-bottom: 0; border-radius: 8px 8px 0 0; background: #FFFFFF; box-shadow: 14px 0 0 #F2541B">
+<div style="padding: 12px 18px; border-bottom: 1px solid #E5DFD3; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span>workflows / new-booking</span><span style="display: flex; align-items: center; gap: 8px"><span class="live" style="width: 8px; height: 8px; border-radius: 50%; background: #1E8E4E"></span>live</span></div>
+<ol style="margin: 0; padding: 22px 22px 6px; list-style: none; display: flex; flex-direction: column">
+<li style="display: flex; gap: 16px"><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 26px; height: 26px; background: #F2541B; font-family: 'IBM Plex Mono', monospace; font-size: 12px; display: flex; align-items: center; justify-content: center">1</span><span style="flex: 1; width: 1px; background: #201515"></span></span><div style="flex: 1; padding-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px"><div><p style="margin: 0; font-size: 12px; color: #4F4540">When · Google Forms</p><p style="margin: 2px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 18px">New response in “Booking form”</p></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1E6B3E">ok 0.2s</span></div></li>
+<li style="display: flex; gap: 16px"><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 26px; height: 26px; border: 1px solid #201515; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-size: 12px; display: flex; align-items: center; justify-content: center">2</span><span style="flex: 1; width: 1px; background: #201515"></span></span><div style="flex: 1; padding-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px"><div><p style="margin: 0; font-size: 12px; color: #4F4540">Then · Google Calendar</p><p style="margin: 2px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 18px">Create event on “Bookings”</p></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1E6B3E">ok 0.5s</span></div></li>
+<li style="display: flex; gap: 16px"><span aria-hidden="true" style="display: flex; flex-direction: column; align-items: center"><span style="width: 26px; height: 26px; border: 1px solid #201515; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-size: 12px; display: flex; align-items: center; justify-content: center">3</span><span style="flex: 1; width: 1px; background: #201515"></span></span><div style="flex: 1; padding-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px"><div><p style="margin: 0; font-size: 12px; color: #4F4540">Only if · Filter</p><p style="margin: 2px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 18px">Deposit is paid</p></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1E6B3E">true</span></div></li>
+<li style="display: flex; gap: 16px"><span aria-hidden="true" style="width: 26px; height: 26px; border: 1px solid #201515; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-size: 12px; display: flex; align-items: center; justify-content: center">4</span><div style="flex: 1; padding-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px"><div><p style="margin: 0; font-size: 12px; color: #4F4540">Then · Gmail</p><p style="margin: 2px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 18px">Send “Your booking is confirmed”</p></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1E6B3E">ok 0.4s</span></div></li>
+</ol>
+<div style="background: #201515; color: #F3EDE3; padding: 18px 22px 26px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; line-height: 1.9">
+<p class="line" style="margin: 0; animation-delay: .3s"><span style="color: #B5A99C">17:42:03</span>  form.response  received</p>
+<p class="line" style="margin: 0; animation-delay: .7s"><span style="color: #B5A99C">17:42:03</span>  calendar.event  created</p>
+<p class="line" style="margin: 0; animation-delay: 1.1s"><span style="color: #B5A99C">17:42:04</span>  filter.deposit  passed</p>
+<p class="line" style="margin: 0; animation-delay: 1.5s"><span style="color: #B5A99C">17:42:04</span>  gmail.message  sent</p>
+<p class="line" style="margin: 0; color: #FF9A6B; animation-delay: 1.9s">run finished in 1.1s, 4 of 4 steps</p>
+</div>
+</div>
+</section>
+
+<section aria-label="Apps" style="border-top: 1px solid #201515; border-bottom: 1px solid #E5DFD3">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; align-items: stretch">
+<p style="flex: 1 1 200px; margin: 0; padding: 22px 24px 22px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4F4540; align-self: center">WORKS WITH WHAT YOU ALREADY USE</p>
+<ul style="flex: 4 1 600px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 17px; color: #4F4540">
+<li style="padding: 22px 16px; border-left: 1px solid #E5DFD3">Gmail</li>
+<li style="padding: 22px 16px; border-left: 1px solid #E5DFD3">Google Sheets</li>
+<li style="padding: 22px 16px; border-left: 1px solid #E5DFD3">Calendar</li>
+<li style="padding: 22px 16px; border-left: 1px solid #E5DFD3">Messenger</li>
+<li style="padding: 22px 16px; border-left: 1px solid #E5DFD3">Slack</li>
+<li style="padding: 22px 16px; border-left: 1px solid #E5DFD3">Shopify</li>
+<li style="padding: 22px 16px; border-left: 1px solid #E5DFD3">Webhooks</li>
+</ul>
+</div>
+</section>
+
+<section id="product" style="max-width: 1280px; margin: 0 auto; padding: 120px 32px 104px">
+<h2 style="margin: 0; max-width: 1000px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.06; letter-spacing: -0.035em">Most of the day goes to moving information from one app to another. <span style="color: #8A7D72">A workflow does that part, so people can do the rest.</span></h2>
+<div style="margin-top: 72px; display: flex; flex-wrap: wrap; border-top: 1px solid #201515">
+<div style="flex: 1 1 280px; min-width: 0; padding: 24px 32px 8px 0; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A6330B">01 / WHEN</span><h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">Something happens</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F4540">A form is submitted, a payment clears, a message arrives, or the clock hits 8 a.m. on Monday.</p></div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 24px 32px 8px 32px; border-left: 1px solid #E5DFD3; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A6330B">02 / THEN</span><h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">Daloy does the steps</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F4540">Create the event, add the row, send the email. Add filters, delays and branches when the rules get specific.</p></div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 24px 0 8px 32px; border-left: 1px solid #E5DFD3; display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #A6330B">03 / AFTER</span><h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">You can check the work</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F4540">Every run is logged, step by step. If one fails, you see why and replay it.</p></div>
+</div>
+</section>
+
+<section id="templates" style="background: #F6F1E7; border-top: 1px solid #E5DFD3; border-bottom: 1px solid #E5DFD3">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 40px 72px">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.04; letter-spacing: -0.035em">Don't start from a blank page.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F4540; max-width: 340px">Pick a workflow someone has already built, connect your accounts, and switch it on.</p>
+<a href="templates.html" style="margin-top: 8px; padding: 12px 0; font-weight: 600; font-size: 15px">All templates →</a>
+</div>
+<ul style="flex: 2.4 1 560px; min-width: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid #201515; background: #FFFDF8">
+<sc-for list="{{ templates }}" as="t" hint-placeholder-count="6">
+<li><a class="rowlink" href="builder.html" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 20px 18px; border-bottom: 1px solid #E5DFD3; text-decoration: none"><span style="flex: 0 0 150px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4F4540">{{ t.apps }}</span><span style="flex: 1 1 280px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">{{ t.title }}</span><span style="font-size: 14px; font-weight: 600">Use →</span></a></li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section id="history" style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+<div style="flex: 1.3 1 520px; min-width: 0; border: 1px solid #201515; border-radius: 8px; background: #FFFFFF; overflow: hidden">
+<div style="padding: 12px 18px; border-bottom: 1px solid #E5DFD3; display: flex; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span>run history / today</span><span style="color: #4F4540">sample data</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; font-size: 14px">
+<sc-for list="{{ runs }}" as="r" hint-placeholder-count="6">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 14px 18px; border-bottom: 1px solid #F0EADF"><span style="flex: 0 0 64px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4F4540">{{ r.time }}</span><span style="flex: 1 1 220px; font-weight: 500">{{ r.name }}</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4F4540">{{ r.steps }}</span><span style="flex: 0 0 92px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: {{ r.tone }}">{{ r.status }}</span></li>
+</sc-for>
+</ul>
+</div>
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.04; letter-spacing: -0.035em">When something breaks, you'll know before your customer does.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4F4540">Failed steps retry on their own. If they still fail, you get an alert with the exact step and the reason, and one button to run it again.</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none; width: 100%; border-top: 1px solid #E5DFD3; font-size: 15px">
+<li style="padding: 14px 0; border-bottom: 1px solid #E5DFD3">Automatic retries on failed steps</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #E5DFD3">Alerts by email or chat</li>
+<li style="padding: 14px 0; border-bottom: 1px solid #E5DFD3">Replay any run from any step</li>
+</ul>
+</div>
+</section>
+
+<section id="pricing" style="border-top: 1px solid #201515">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px 112px">
+<h2 style="margin: 0 0 56px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.04; letter-spacing: -0.035em">Pay for what runs.</h2>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #201515; border-bottom: 1px solid #201515">
+<div style="flex: 1 1 280px; min-width: 0; padding: 28px 28px 32px 0; display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">FREE</h3><p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -0.04em; line-height: 1">₱0</p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4F4540">[NUMBER] runs a month. Two-step workflows. Run history included.</p><a href="builder.html" style="margin-top: auto; padding: 14px 0; font-weight: 600; font-size: 15px">Start free →</a></div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 28px 28px 32px; background: #201515; color: #FFFDF8; display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px; color: #FF9A6B">PRO</h3><p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -0.04em; line-height: 1">₱[PRICE]<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; color: #CFC5B8"> / month</span></p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #CFC5B8">[NUMBER] runs a month. Unlimited steps, filters, branches, schedules and AI steps.</p><a href="builder.html" style="margin-top: auto; align-self: flex-start; padding: 13px 20px; background: #F2541B; color: #201515; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 4px">Try Pro free</a></div>
+<div style="flex: 1 1 280px; min-width: 0; padding: 28px 0 32px 28px; display: flex; flex-direction: column; gap: 16px"><h3 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px">TEAM</h3><p style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -0.04em; line-height: 1">₱[PRICE]<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 400; letter-spacing: 0; color: #4F4540"> / month</span></p><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4F4540">Everything in Pro, plus shared workspaces, roles and priority support.</p><a href="builder.html" style="margin-top: auto; padding: 14px 0; font-weight: 600; font-size: 15px">Talk to us →</a></div>
+</div>
+</div>
+</section>
+
+<section aria-label="Get started" style="background: #F2541B">
+<div style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 56px">
+<h2 style="margin: 0; flex: 1 1 520px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: clamp(44px, 6.4vw, 96px); line-height: 0.96; letter-spacing: -0.035em">Build the first one this afternoon.</h2>
+<a href="builder.html" style="padding: 18px 28px; background: #201515; color: #FFFDF8; text-decoration: none; font-weight: 600; font-size: 17px; border-radius: 4px">Open the builder →</a>
+</div>
+</section>
+</main>
+
+<footer style="background: #201515; color: #CFC5B8">
+<div style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 28px; display: flex; flex-wrap: wrap; gap: 32px 72px; font-size: 14px">
+<div style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 8px; color: #FFFDF8"><span aria-hidden="true" style="width: 12px; height: 12px; background: #F2541B"></span><span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.03em">daloy</span></span><span>Automation for teams that would rather not copy and paste.</span></div>
+<ul style="flex: 1 1 140px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column"><li style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #FFFDF8; padding-bottom: 6px">PRODUCT</li><li><a href="#product" style="display: block; padding: 9px 0; color: #CFC5B8; text-decoration: none">How it works</a></li><li><a href="templates.html" style="display: block; padding: 9px 0; color: #CFC5B8; text-decoration: none">Templates</a></li><li><a href="pricing.html" style="display: block; padding: 9px 0; color: #CFC5B8; text-decoration: none">Pricing</a></li></ul>
+<ul style="flex: 1 1 140px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column"><li style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #FFFDF8; padding-bottom: 6px">COMPANY</li><li><a href="#top" style="display: block; padding: 9px 0; color: #CFC5B8; text-decoration: none">About</a></li><li><a href="#top" style="display: block; padding: 9px 0; color: #CFC5B8; text-decoration: none">Contact</a></li><li><a href="#top" style="display: block; padding: 9px 0; color: #CFC5B8; text-decoration: none">Privacy</a></li></ul>
+<p style="flex: 1 1 100%; margin: 16px 0 0; padding-top: 20px; border-top: 1px solid #4F4540; font-family: 'IBM Plex Mono', monospace; font-size: 12px">© [YEAR] Daloy</p>
+</div>
+</footer>
+</div>
+</template>
+<script src="daloy.js"></script>
+<script>
+class Component extends DCLogic {
+  renderVals() {
+    const templates = [
+      { apps: 'Forms → Calendar', title: 'Turn every booking form into a calendar event' },
+      { apps: 'Messenger → Sheets', title: 'Log new customer inquiries in a spreadsheet' },
+      { apps: 'Schedule → Gmail', title: 'Chase unpaid invoices every Monday morning' },
+      { apps: 'Shopify → Slack', title: 'Tell the team when stock runs low' },
+      { apps: 'Gmail → AI step', title: 'Draft replies to the questions you always get' },
+      { apps: 'Webhooks → Telegram', title: 'Get a message for every new payment' }
+    ];
+    const ok = '#1E6B3E', bad = '#A6330B';
+    const runs = [
+      { time: '17:42', name: 'New booking → calendar, sheet, email', steps: '4/4', status: 'success', tone: ok },
+      { time: '17:20', name: 'Low stock alert', steps: '2/2', status: 'success', tone: ok },
+      { time: '16:58', name: 'New inquiry → spreadsheet', steps: '3/3', status: 'success', tone: ok },
+      { time: '16:31', name: 'Payment received → receipt', steps: '2/3', status: 'retried ok', tone: bad },
+      { time: '15:07', name: 'New booking → calendar, sheet, email', steps: '4/4', status: 'success', tone: ok },
+      { time: '08:00', name: 'Monday invoice reminders', steps: '5/5', status: 'success', tone: ok }
+    ];
+    return { templates: templates, runs: runs };
+  }
+}
+mountPage(Component);
+</script>
+</body>
+</html>
