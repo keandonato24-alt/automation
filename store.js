@@ -30,6 +30,12 @@
       return request("GET", "/workflows/" + encodeURIComponent(id)).then(null, function (e) { if (e.status === 404) return null; throw e; });
     },
     save: function (id, workflow) { return request("PUT", "/workflows/" + encodeURIComponent(id), workflow); },
-    remove: function (id) { return request("DELETE", "/workflows/" + encodeURIComponent(id)); }
+    remove: function (id) { return request("DELETE", "/workflows/" + encodeURIComponent(id)); },
+    /* Creates the workflow's private webhook link (or returns the one it already has). */
+    hook: function (id) { return request("POST", "/workflows/" + encodeURIComponent(id) + "/hook", {}); },
+    hookUrl: function (token) { return base + "/hooks/" + token; },
+    /* Runs the saved workflow once, for real, with sample data. */
+    run: function (id, sample) { return request("POST", "/workflows/" + encodeURIComponent(id) + "/run", sample || {}); },
+    runs: function (id) { return request("GET", "/workflows/" + encodeURIComponent(id) + "/runs").then(function (d) { return d.runs || []; }); }
   };
 })();
